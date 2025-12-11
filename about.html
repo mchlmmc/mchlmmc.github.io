@@ -1,0 +1,134 @@
+<!doctype html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>About | Tautologies</title>
+
+        <link rel="icon" href="favicon.ico">
+        <link rel="icon" href="res/icon.svg" type="image/svg+xml">
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&family=Roboto+Slab&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <header>
+            <div id="navbar">
+                <a id="logolink" href="home.html">
+                    <img src="res/logo.svg">
+                    <h1>Tautologies</h1>
+                </a>
+            </div>
+            <div id="navbar">
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="posts.html">Posts</a>
+                <a href="library.html">Library</a>
+            </div>
+        </header>
+        <hr>
+        <div id="scwrapper">
+            <div id="summarycard">
+                <img id="profile" src="res/pfp.png">
+                <div id="infosection">
+                    <h2>Michael Mamic</h2>
+                    <hr>
+                    <div class="contactdiv">
+                        <img class="icon" src="res/icons8-mail-24.png">
+                        <p id="email" class="contactfield">zvpunry.znzvp23@tznvy.pbz</p>
+                        <button id="emailButton" onclick="contactClick('email')">Decrypt</button>
+                    </div>
+                    <div class="contactdiv">
+                        <img class="icon" src="res/icons8-github-24.png">
+                        <p id="github" class="contactfield">uggcf://tvguho.pbz/zpuyzzp</p>
+                        <button id="githubButton" onclick="contactClick('github')">Decrypt</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="bodycontent">
+            <h1>About Me</h1>
+            <hr>
+            <p>
+                I spend most of my time trying to improve at one skill or another.
+                I have a particular interest in the structure and representation of knowledge, leading to a love of formal logic and mathematics.
+                I aim to help bridge the gap between informal pattern based models of intelligence
+                and the mathematical models that the scientific world benefits so deeply from. 
+            </p>
+            <p>
+                The fields that I am most interested in are Computer Science, Cybernetics, Logic, Algebra, Artificial Intelligence,
+                and Epistemology. These fields might seem disparate but I see them as different approaches to the same underlying problems.
+            </p>
+            <p>
+                Recently I have been:
+            </p>
+            <ul>
+                <li>Studying algorithms</li>
+                <li>Learning Linear Algebra</li>
+                <li>Learning Group Theory</li>
+                <li>Reading Classics</li>
+                <li>Exploring the dark corners of C++</li>
+                <li>Playing guitar</li>
+                <li>Learning Mandarin Chinese</li>
+            </ul>
+        </div>
+        <script>
+            let textStates = {
+                email: "Decrypt",
+                github : "Decrypt"
+            };
+
+            function sleep(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+
+            function setCharAt(str,index,chr) {
+                if(index > str.length-1) return str;
+                return str.substring(0,index) + chr + str.substring(index+1);
+            }
+
+            function updateButton(medium, state) {
+                textStates[medium] = state;
+                document.getElementById(medium + "Button").innerText = state;
+            }
+
+            async function contactClick(medium) {
+                if (textStates[medium] == "Encrypt") {
+                    updateButton(medium, "Encrypting");
+                    await caesarEncrypt(medium);
+                    updateButton(medium, "Decrypt");
+                } else if (textStates[medium] == "Decrypt") {
+                    updateButton(medium, "Decrypting");
+                    await caesarEncrypt(medium);
+                    updateButton(medium, "Encrypt");
+                }
+            }
+
+            async function caesarEncrypt(medium) {
+                let e = document.getElementById(medium);
+                for (var i = 0; i < e.innerText.length; i++) {
+                    let c = e.innerText.charCodeAt(i);
+                    let oc = c;
+                    if (c >= 65 && c <= 90) {
+                        c += 13;
+                        if (c > 90) c -= 26;
+                    } else if (c >= 97 && c <= 122) {
+                        c += 13;
+                        if (c > 122) c -= 26;
+                    } else if (c >= 48 && c <= 57) {
+                        c += 5;
+                        if (c > 57) c -= 10;
+                    }
+                    e.innerText = setCharAt(e.innerText, i, String.fromCharCode(c));
+                    await sleep(10);
+                }
+            }
+        </script>
+    </body>
+</html>

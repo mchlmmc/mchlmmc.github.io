@@ -1,0 +1,227 @@
+<!doctype html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Notes on CMake | Tautologies</title>
+
+        <link rel="icon" href="favicon.ico">
+        <link rel="icon" href="res/icon.svg" type="image/svg+xml">
+
+        <link rel="stylesheet" href="css/about.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <header>
+            <div id="navbar">
+                <a id="logolink" href="/home.html">
+                    <img src="res/logo.svg">
+                    <h1>Tautologies</h1>
+                </a>
+            </div>
+            <div id="navbar">
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="posts.html">Posts</a>
+                <a href="library.html">Library</a>
+            </div>
+        </header>
+        <hr>
+        <div id="bodycontent">
+            <div id="titlebox">
+                <h1>Notes on CMake</h1>
+                <p>28th Sept 2021</p>
+                <p>Tags: <b>Programming Soft Skills</b></p>
+            </div>
+            <hr>
+            <p>
+                These are my notes from <a href="https://cliutils.gitlab.io/modern-cmake/">An Introduction to Modern CMake</a>.
+                There is a lot of information that I have left out from the book, but what I didn't include is for specialized workflows
+                and is unlikely to come up in daily use. If you are an advanced user then you are better off consulting the text directly.
+            </p>
+            <p class="divider"><img src="res/divider.png"></p>
+            <h3>General Notes</h3>
+            <p>
+                Passing <code>-S</code> to cmake will tell it the directory of the source code.
+                Passing <code>-B</code> will tell it the directory of the build system configuration to output.
+                It will create directories that do not already exist.
+                A common practice is to have multiple different build directories, such as one called “build” and another one called “buildXcode”. 
+            </p>
+            <p>
+                Running <code>cmake --build &lt;build directory&gt;</code> will run the build configuration within the provided directory.
+                This is useful because it does not require you to know which build system is installed locally.
+            </p>
+            <p>
+                When running <code>cmake --build</code>, targets (such as <code>install</code>) can be selected by
+                passing <code>--target &lt;target name&gt;</code>. <br> The <code>install</code> target has a shortcut:
+                <code>cmake --install &lt;build directory&gt;</code>.
+                Applying <code>-v</code> will make the build verbose.
+            </p>
+            <p>
+                Compiler options can be specified with the environment variable <code>CC</code> for a C compiler,
+                and <code>CXX</code> for a C++ compiler.
+            </p>
+            <p>
+                CMake refers to the underlying build system that you use as a generator.
+                You can specify the generator used by a CMake invocation by passing <code>-G &lt;generator name&gt;</code>.
+                All available generators will be listed when you run <code>cmake --help</code>.
+            </p>
+            <p>
+                Variables read by your <code>CMakeLists.txt</code> files can be set on the command line by adding
+                <code>-Dvarname=value</code>.
+                Common options are <code>CMAKE_BUILD_TYPE=</code> for specifying <code>Debug</code> or <code>Release</code>,
+                <code>CMAKE_INSTALL_PREFIX=</code> for specifying where the project will be installed to,
+                and <code>BUILD_TESTING=</code> for enabling tests. These options will be stored in a file called
+                <code>CMakeCache.txt</code> for future usage (they become defaults).
+            </p>
+            <p>
+                When your <code>CMakeLists.txt</code> files have errors, you can add <code>--trace</code> to show verbose output.
+                To only do this for a specific file, use <code>--trace-filename=&lt;file&gt;</code>.
+            </p>
+            <h3>Thirteen Commandments of CMake</h3>
+            <ul style="list-style-type: decimal;">
+                <li>Do not use global functions</li>
+                <li>Do not add unneeded PUBLIC requirements</li>
+                <li>Don't GLOB files (using <code>*</code> in paths)</li>
+                <li>Link to built files directly</li>
+                <li>Never skip PUBLIC/PRIVATE when linking</li>
+                <li>Treate CMake with the same diligence as all other code</li>
+                <li>Think in terms of targets</li>
+                <li>Export your interface to <code>build</code> and <code>install</code></li>
+                <li>Write a <code>Config.cmake</code> file</li>
+                <li>Make <code>ALIAS</code> targets to keep usage consistent</li>
+                <li>Combine common functionality into clearly documented macros</li>
+                <li>Use lowercase function names and uppercase variables</li>
+                <lI>Use <code>cmake_policy</code> and/or ranges of versions</lI>
+            </ul>
+            <h3>CMake Files Syntax and Semantics</h3>
+            <p>Let's look at an example of a minimal <code>CMakeLists.txt</code> file:</p>
+            <img src="res/cmake1.png">
+            <p>
+                The first line is essential.
+                It is important to set the minimal version as high as possible so that CMake will behave in its newest and most refined way.
+                The <code>3.7...3.21</code> syntax specifies a range.
+                In this context it means that the minimum required version is 3.7 and the maximum preferred version is 3.21.
+                Older versions of CMake do not have support for the range syntax, so the following if-statement ensures backwards compatibility.
+            </p>
+            <p>
+                The syntax of CMake files consist of commands, which are names followed by a few positional arguments (if they have any),
+                and then any number of optional arguments which are prefixed by their argument name in uppercase. For example,
+                usage of the project command may look like:
+            </p>
+            <p>
+                <code>project(ArgReader VERSION 1.0 DESCRIPTION “parses command line”)</code>
+            </p>
+            <p>
+                Comments in CMake are lines starting with <code>#</code>, and there are also bracket comments similar to <code>/**/</code>
+                in C which look like <br> <code>#[==[ Inner Comment Text ]=]</code>. These bracket comments can have 0 or more equals signs between the
+                bracket pairs depending on how much you want to upset your coworkers.
+            </p>
+            <p>
+                Variables in CMake are scoped to functions and files by default.
+                Setting a variable can be done with <code>set(VARIABLE “value”)</code> and adding the option <code>PARENT_SCOPE</code> will
+                set the variable in the parent scope level.
+                Lists are also valid values in CMake. They are represented by values separated by spaces or substrings split by semicolons,
+                so <code>set(MYLIST 1 2 3)</code> and <code>set(MYLIST “1;2;3”)</code> are equivalent.
+                The values of variables can be retrieved with the syntax <code>${VARNAME}</code>.
+                Since strings with spaces in them will be expanded to lists, you always want to quote things like paths (ex <code>"${PATHVAR}"</code>). 
+            </p>
+            <p>
+                Adding variables to the cache makes them global, which is useful for many needs, but it also makes then visible on the command line.
+                To prevent this, <code>INTERNAL</code> can be added like in the following example: <br>
+            </p>
+            <p><code>
+                set(MY_CACHE_VARIABLE "VALUE" CACHE INTERNAL "")
+            </code></p>
+            <p>
+                Properties are akin to variables set specifically for one target. There are two syntaxes for setting properties. The first is: <br>
+            </p>
+            <p><code>set_property(TARGET targetname PROPERTY CXX_STANDARD 11)</code></p>
+            <p>And the second, which can set multiple properties for the same target:</p>
+            <p><code>set_target_properties(targetname PROPERTIES CXX_STANDARD 11 C_STANDARD 99)</code></p>
+            <p>Properties can be retrieved using:</p>
+            <p><code>get_property(OUTVARIABLE TARGET targetname PROPERTY CXX_STANDARD)</code></p>
+            <p>Many properties have special values which can be used in CMake for build settings and so on.</p>
+            <p>
+                Several keywords can be used in conditions in CMake, such as <code>AND</code>, <code>OR</code>, <code>NOT</code>,
+                <code>EXISTS &lt;FILE&gt;</code> , and <code>DEFINED &lt;Variable&gt;</code>.
+            </p>
+            <p>
+                Generator expressions are expressions which are evaluated at build or install time.
+                They are written in the syntax <code>$&lt;KEYWORD&gt;</code> or <code>$&lt;KEYWORD:value&gt;</code>.
+                The first gets the value of the corresponding keyword and the second is an item to evaluate if keyword is a true value.
+                This can be used to nest many different generator expressions.
+                You would want to use these in cases where a value should be different depending on what target you are building for.
+            </p>
+            <p>
+                Print statements in CMake use the message command. There is a variety of different formats available,
+                but most times message is used with the <code>STATUS</code> format. Example usage: <br>
+            </p>
+            <p><code>message(STATUS "MY_VARIABLE=${MY_VARIABLE}")</code></p>
+            <p>
+                If you include the module <code>CMakePrintHelpers</code> with <code>include(CMakePrintHelpers)</code> then you can use
+                <code>cmake_print_variables(MY_VARIABLE OTHERVARIABLE)</code> as an alternative to <code>message</code>. 
+            </p>
+            <p>Now let’s take a look at a function definition:</p>
+            <img src="res/cmake5.png">
+            <p>This function is named simple and it has a single required argument. </p>
+            <p>CMake has a function called <code>cmake_parse_arguments</code> for more complex arguments. Here is an example of its usage:</p>
+            <img src="res/cmake6.png">
+            <p>
+                Often you will have lots of CMake files in your projects for storing functions and utilities.
+                Conventionally these are placed in a “cmake” folder at the root of your project.
+                A command like the following is then added to the <code>CMakeLists.txt</code> file:
+            </p>
+            <p><code>set(CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake" ${CMAKE_MODULE_PATH})</code></p>
+            <p>
+                CMake can run and locate external programs with its <code>execute_process</code>, <code>find_package</code>,
+                and <code>find_program</code> functions. These commands are especially useful if your build process has external dependencies,
+                such as cross-compilation toolchains or continuous integration hooks.
+            </p>
+            <h3>Additional Features</h3>
+            <p>
+                FetchContent is a powerful tool to download data from other locations at compile time. 
+                You might want to download test data samples or remotely hosted projects using this command. Example usage downloading Catch2:
+            </p>
+            <img src="res/cmake2.png">
+            <p>The standard of adding tests is to have the following control blocks:</p>
+            <img src="res/cmake3.png">
+            <img src="res/cmake4.png">
+            <p>To register a test for CTest to find, use something like the following:</p>
+            <p><code>add_test(NAME testlibtest COMMAND testlib).</code></p>
+
+            <p>
+                Now you can use <code>-DBUILD_TESTING</code> to enable tests. Also, when your project is built from somewhere else,
+                your tests will not be included in their tests (useful for libraries).
+            </p>
+            <h3>Linking</h3>
+            <p>
+                Making an executable is done by using <code>add_executable</code> in <code>CMakeLists.txt</code>. Ex: <br>
+                <code>add_executable(targetname main.cpp util.h)</code> 
+            </p>
+            <p>
+                Making a library is similar and is done with <code>add_library</code>. Ex: <br>
+                <code>add_library(&libname STATIC main.cpp util.h)</code>
+                The three available types of library are <code>STATIC</code>, <code>SHARED</code>, and
+                <code>MODULE</code>. <code>STATIC</code> or <code>SHARED</code> are the defaults, and you can specify the exact default type
+                by setting the variable <code>BUILD_SHARED_LIBS=</code>.
+            </p>
+            <p>
+                Adding a directory called “headers” to a target "targetname" can be done with
+                <code>target_include_directories(targetname PUBLIC headers)</code>.
+                Now files in "targetname" can include the files from the "headers" directory without specifying the paths.
+                The <code>PUBLIC</code> parameter is expected for executable targets, and libraries have the additional options
+                of <code>PRIVATE</code> or <code>INTERFACE</code>. 
+            </p>
+            <p>
+                If you need to link a target to another for compilation, use <br><code>target_link_libraries(targetname PUBLIC linkeddependencyname)</code>. 
+            </p>
+        </div>
+    </body>
+</html>

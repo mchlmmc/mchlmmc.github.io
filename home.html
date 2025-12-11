@@ -1,0 +1,71 @@
+<!doctype html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Home | Tautologies</title>
+
+        <link rel="icon" href="favicon.ico">
+        <link rel="icon" href="res/icon.svg" type="image/svg+xml">
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&family=Roboto+Slab&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <header>
+            <div id="navbar">
+                <a id="logolink" href="home.html">
+                    <img src="res/logo.svg">
+                    <h1>Tautologies</h1>
+                </a>
+            </div>
+            <div id="navbar">
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="posts.html">Posts</a>
+                <a href="library.html">Library</a>
+            </div>
+        </header>
+        <hr>
+        <div id="bodycontent">
+            <p>
+                Welcome to <b>Tautologies</b>. Enjoy your stay!
+            </p>
+            <p>
+                This site mainly revolves around the topics of programming and philosophy, but I will write about anything
+                if my understanding of it is good enough. I hope that by writing about my experiences with these subjects publicly 
+                I can steer readers away from common mistakes made by beginners and experts alike.
+                
+                While you are here feel free to check out <a href="library.html">the library</a> or read <a href="posts.html">some writings</a>.
+            </p>
+            <h3>What's a Tautology?</h3>
+            <p>
+                Just like how letter can represent numbers in math, in formal logic letters can represent statements. For example, you could
+                write a statement "A or not A" which will always itself be true. This is because in formal logic something is either true or false.
+                To make this example more concrete, imagine A represents the statement "Pigs don't have wings". Then either "Pigs don't have wings
+                <i>or</i> pigs do have wings". What's important here is that the statement that we chose for A is irrelevant. "A or not A" is true for all
+                possible statements A. This makes it a tautology: a statement that is true no matter what it is referring to.
+            </p>
+            <p>
+                Tautologies are immensely useful tools for constructing and understanding arguments. The logical rules of inference 
+                (for example, <a href="https://en.wikipedia.org/wiki/Modus_ponens">Modus Ponens</a>) are tautologies. Two tautologies
+                can be combined to create a new tautology. A tautology can even be plugged into itself to create another tautology.
+                This means that given "A or not A", we also know "(A or not A) or not (A or not A)". Repeating this process allows
+                an infinite amount of tautologies to be created. 
+            </p>
+            <h3>Isn't it a bit pompous to call your site Tautologies?</h3>
+            <p>
+                I suppose that it is. I don't consider my own writings or opinions to be tautological, but I aspire to a level of
+                clarity in my writing such that anyone who follows my arguments beginning from their assumptions and ending at
+                their conclusions will find the process as easy as validating a tautology.
+            </p>
+            <p>Also, the concept of a tautology is rather obscure. It could use some exposure.</p>
+        </div>
+    </body>
+</html>

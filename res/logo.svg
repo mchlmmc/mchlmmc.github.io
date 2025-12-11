@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="512"
+   height="400"
+   viewBox="0 0 135.46666 105.83334"
+   version="1.1"
+   id="svg8"
+   inkscape:version="1.1 (c68e22c387, 2021-05-23)"
+   sodipodi:docname="logo.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs2">
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect895"
+       is_visible="true"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       lpeversion="0" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect833"
+       is_visible="true"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       lpeversion="0" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect829"
+       is_visible="true"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       lpeversion="0" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.70710678"
+     inkscape:cx="89.095455"
+     inkscape:cy="248.90159"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:snap-bbox="true"
+     inkscape:snap-object-midpoints="true"
+     inkscape:snap-global="true"
+     units="px"
+     inkscape:window-width="1894"
+     inkscape:window-height="1008"
+     inkscape:window-x="10"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:pagecheckerboard="0"
+     height="400px" />
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0,-161.53331)">
+    <g
+       id="g960"
+       transform="matrix(2.2970131,0,0,2.2970131,-3.4799319,-348.70517)">
+      <rect
+         ry="0"
+         rx="0"
+         y="227.4906"
+         x="6.5420952"
+         height="22.602095"
+         width="6.9063959"
+         id="rect842"
+         style="fill:#000000;stroke:#000000;stroke-width:0.256522;stroke-opacity:1" />
+      <rect
+         y="237.59717"
+         x="13.595568"
+         height="2.3889465"
+         width="30.527552"
+         id="rect844"
+         style="fill:#000000;stroke:#000000;stroke-width:0.245545;stroke-opacity:1" />
+      <rect
+         transform="rotate(45)"
+         y="129.78889"
+         x="198.89197"
+         height="9.0215416"
+         width="9.0215416"
+         id="rect846"
+         style="fill:#000000;stroke:#000000;stroke-width:0.388023;stroke-opacity:1" />
+      <rect
+         transform="rotate(45)"
+         y="142.18405"
+         x="211.28712"
+         height="9.0215416"
+         width="9.0215416"
+         id="rect846-6"
+         style="fill:#000000;stroke:#000000;stroke-width:0.388023;stroke-opacity:1" />
+      <path
+         transform="translate(0,-21.166667)"
+         sodipodi:nodetypes="ccccc"
+         inkscape:original-d="m 44.894494,277.48775 c -1.606211,-3.3e-4 -3.212605,-4e-4 -4.819184,-2e-4 -3.965662,0 -7.931605,-1.3e-4 -11.897185,2e-4 -0.03274,-2.92156 -0.06595,-5.84319 -0.09902,-8.7648 -0.03307,-2.92161 -0.06601,-5.84319 -0.09942,-8.76463"
+         inkscape:path-effect="#path-effect895"
+         inkscape:connector-curvature="0"
+         id="path893"
+         d="m 44.894494,277.48775 c -1.606211,-7e-5 -3.212605,-1.3e-4 -5.998726,-1.3e-4 -2.78612,0 -6.752063,6e-5 -8.751356,-1.46068 -1.999293,-1.46075 -2.0323,-4.38238 -2.065374,-7.30399 -0.03307,-2.92161 -0.06621,-5.84319 -0.09935,-8.76463"
+         style="fill:none;stroke:#000000;stroke-width:2.64583;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    </g>
+    <g
+       aria-label="I"
+       style="font-style:normal;font-weight:normal;font-size:10.5833px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583"
+       id="text899" />
+  </g>
+</svg>

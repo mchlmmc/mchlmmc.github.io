@@ -1,0 +1,190 @@
+body {
+    background-color: white;
+    font-family: 'EB Garamond', serif;
+    margin: 0px;
+    padding-left: 60px;
+    padding-right: 60px;
+    height : 100%;
+}
+
+.centered {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: fit-content;
+    height: fit-content;
+}
+
+*.unselectable {
+    -moz-user-select: none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+ }
+
+
+#navbar {
+    display: inline-block;
+}
+
+#summarycard {
+    display: flex;
+    margin-top: 40px;
+}
+
+h2 {
+    font-size: 1.5em;
+    font-weight: normal;
+    margin-block-start: 0.5em;
+    margin-block-end: 0.5em;
+}
+
+header {
+    margin-top: 10px;
+}
+
+header a {
+    font-size: 1.5em;
+    margin-left: 2em;
+    vertical-align: middle;
+    text-decoration: none;
+    display: inline-block;
+    color: #383838
+}
+
+header a:hover {
+   /* text-decoration: underline; */
+   font-weight: bold;
+}
+
+header img {
+    height: 2em;
+    vertical-align: middle;
+    margin-right: 0.5em;
+    display: inline-block;
+}
+
+header h1 {
+    display: inline-block;
+    font-size: 1.5em;
+    font-weight: bold;
+    vertical-align: middle;
+    margin-right: 2em;
+}
+
+#bodycontent {
+    max-width: 800px;
+}
+
+#scwrapper {
+    width: fit-content;
+    height: fit-content;
+    margin: 20px;
+    margin-bottom: 40px;
+}
+
+#profile {
+    display: block;
+    max-width: 200px;
+    max-height: 200px;
+    width: auto;
+    margin-right: 40px;
+    height: auto;
+}
+
+hr {
+    height: 1px;
+    border-width: 0;
+    background-color:lightgray;
+}
+
+.icon {
+    height: max-content;
+    margin: auto;
+    margin-left: 0px;
+    margin-right: 20px;
+}
+
+.contactfield {
+    margin-right: 20px;
+    font-family: 'Roboto Slab';
+    flex-grow: 1;
+}
+
+#infosection {
+    height: fit-content;
+    margin:auto;
+    min-width: 400px;
+    width: 100%;
+}
+
+button {
+    border-radius: 5px;
+    border-style: solid;
+    border-color: black;
+    border-width: 2px;
+    font-family: 'Roboto Slab';
+    color: black;
+    background-color: white;
+    height: 2.5em;
+    margin: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+    flex: 0 0;
+    display: inline;
+}
+
+button:hover {
+    color: white;
+    border-color: black;
+    background-color: black;
+    cursor: pointer;
+}
+
+.contactdiv {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+
+@media only screen and (max-width: 800px) {
+    body {
+        height: auto;
+        margin: 0px;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+    #navbar {
+        width: fit-content;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    header a {
+        margin-left: 0.3em;
+        margin-right: 0.3em;
+    }
+    #scwrapper {
+        height: fit-content;
+        width: 100%;
+        margin: 0px;
+    }
+    #summarycard {
+        width: 100%;
+        margin-top: 20px;
+        display: block;
+    }
+    #profile {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: none;
+        max-height: none;
+    }
+    #infosection {
+        min-width: 100%;
+    }
+}

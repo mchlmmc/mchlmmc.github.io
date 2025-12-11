@@ -1,0 +1,359 @@
+<!doctype html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Notes on Git | Tautologies</title>
+
+        <link rel="icon" href="favicon.ico">
+        <link rel="icon" href="res/icon.svg" type="image/svg+xml">
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <header>
+            <div id="navbar">
+                <a id="logolink" href="/home.html">
+                    <img src="res/logo.svg">
+                    <h1>Tautologies</h1>
+                </a>
+            </div>
+            <div id="navbar">
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="posts.html">Posts</a>
+                <a href="library.html">Library</a>
+            </div>
+        </header>
+        <hr>
+        <div id="bodycontent">
+            <div id="titlebox">
+                <h1>Notes on Git</h1>
+                <p>17th Sept 2021</p>
+                <p>Tags: <b>Programming Soft Skills</b></p>
+            </div>
+            <hr>
+            <p>
+                These are my notes from <a href="https://git-scm.com/book/en/v2">Pro Git</a>.
+                There is a lot of information that I have left out from the book, but what I didn't include is for specialized workflows
+                and is unlikely to come up in daily use. These notes assume a small amount of prerequisite knowledge on Git. Git divides
+                its commands into two categories: plumbing and porcelain. Plumbing commands are very granular and are most often used for
+                writing scripts and restoring data from broken states. Porcelain commands are comparatively simple and are intended for
+                average users. These notes are largely dedicated to the porcelain commands, so if you are an advanced reader you will not
+                find much new information here.
+            </p>
+            <p class="divider"><img src="res/divider.png"></p>
+            <h3>General Notes</h3>
+            <p>
+                Git stores files in deltas, or changes to the original. By applying these changes in order, Git can recreate the entire history of files.
+                These are not diff files but are instead stored in a special format.
+            </p>
+            <p>
+                Git downloads an entire repository when you clone along with all its history, allowing you to work without an internet connection.
+            </p>
+            <p>
+                Git has four phases that a file can be in: untracked, unchanged, staged, and unstaged.
+                A file is untracked if Git sees it but will ignore it when you commit or use other commands.
+                Unchanged files are tracked but remain the same as they were in the previous commit.
+                Staged files are edited or new files that will change the Git database when commited.
+                If Git knows that a file has been modified but will not add the change to the next commit, it
+                is called unstaged.
+            </p>
+            <p>
+                Git has three levels of configuration: per repository, system-wide, and user-wide (AKA global).
+                Per repository is the default and can be made explicit with <code>--local</code>.
+                The other two use <code>--system</code> and <code>--global</code>.
+                Git configuration can be accessed by running <code>git config</code>.
+                For example, running <code>git config user.email "user@example.com"</code> will set the email.
+                You will usually want to set the variables <code>user.email</code> and <code>user.name</code> accordingly,
+                set <code>merge.conflictstyle</code> to <code>diff3</code> and set <code>core.editor</code> to your text editor
+                of choice when first using Git. Other very useful options are <code>core.signingkey</code> which controls the PGP signing key,
+                <code>commit.template</code> which is your default commit message, and <code>help.autocorrect</code> to true,
+                permitting Git to correct typos for you automatically.
+            </p>
+            <p>
+                Running <code>git clone https://hostingwebsite/repository customname</code> will clone the repository stored at the
+                provided URL and name it <code>customname</code>, saving it in your working directory.
+                Other protocols such as <code>ssh://</code> and <code>git://</code> work as well.
+            </p>
+            <p>
+                You can check the status of your entire repository by running <code>git status</code>.
+                Adding the <code>-s</code> flag will show a condensed status message.
+                Untracked files show <code>??</code>, added files show <code>A</code>,
+                modified files show <code>M</code>, and modified and staged files show <code>MM</code>.
+            </p>
+            <p>
+                You can stage files by running <code>git add &lt;files&gt;</code>.
+                Running <code>git add -i</code> will give you an interactive menu for controlling what is stage.
+            </p>
+            <p>
+                If you don’t want a file to be tracked or even show up as untracked, effectively making it invisible to Git,
+                you can add it to a <code>.gitignore</code> file in the current directory.
+                Gitignore files work on a per-directory basis, so they can be applied recursively. 
+            </p>
+            <p>
+                You can use <code>git diff</code> to see the changes that you have made to your files that have not been staged.
+                If you add <code>--staged</code> or <code>--cached</code> (which do the same thing),
+                it will show the difference between the staged files and the last commit.
+            </p>
+            <p>
+                Running <code>git commit</code> will add all of the staged changes to the on-disk database as a new saved point.
+                By default it will open up a text editor for you to write the commit message,
+                but you can add <code>-m "message"</code> to type the message directly on the command line.
+                If you need to change the last commit, makes your changes, stage them, and then run <code>git commit --amend</code>,
+                which will replace the last commit with a new one.
+            </p>
+            <p>
+                The command <code>git rm &lt;file(s)&gt;</code> will delete files and also stop them from being tracked by Git,
+                so it is the preferred way to remove files from a Git repository.
+                To just stop a file from being tracked, use <code>git rm --cached &lt;file(s)&gt;</code>.
+            </p>
+            <p>
+                To move a file while continuing to track it, run <code>git mv &lt;oldname&gt; &lt;newname&gt;</code>.
+            </p>
+            <p>
+                Running <code>git log</code> shows the history of commits in the repository.
+                Adding the flag <code>-5</code> will only show the latest 5 commits, and this holds for all N of reasonable values.
+                You can also add <code>-p</code> to show diffs, <code>--stat</code> to see summaries of changes,
+                and <code> --pretty=X </code>to make the output pretty. <code>X</code> could be <code>oneline</code>,
+                <code>short</code>, <code>full</code>, <code>fuller</code>, or a few other less common options.
+                Time periods can be specified. For example, getting only the logs in the last 2 weeks can be done with
+                <code>git log --since="2 weeks"</code>. Also, merge commits can be hidden with the <code> --no-merges</code> flag.
+            </p>
+            <p>To restore a file to the last committed version of it, run <code>git restore &lt;file&gt;</code>.</p>
+            <p>To see which remote repositories your local repository is connected to, run <code>git remote</code>.</p>
+            <p>To add a new remote repository, run <code>git remote add &lt;name to save as&gt; &lt;url&gt;</code>.</p>
+            <p>
+                To get the data from a remote repository, run <code>git fetch &lt;name or url&gt;</code>.
+                To get data from all of of your configured remote repositories run <code>git fetch --all</code>.
+            </p>
+            <p>
+                Running <code>git pull &lt;repository&gt;</code> will automatically fetch and merge the data from a repository.
+                If none is given, your default remote repository (which is normally the one you cloned from) will be used.
+            </p>
+            <p>To upload your changes to a remote server use <code>git push &lt;repository&gt; &lt;branch&gt;</code>.</p>
+            <p>
+                Detailed information about connected remote repositories is displayed by <code>git remote show &lt;repository&gt;</code>.
+                Specifying the repository is optional and will restrict output to the repository you have provided.
+            </p>
+            <p>
+                <code>git remote remove &lt;repository&gt;</code> and 
+                <code>git remote rename &lt;old repository name&gt; &lt;new repository name&gt;</code>
+                do exactly what you would expect.
+            </p>
+            <p>
+                Commits can be assigned tags to organize them. There are two types of tags, annotated and lightweight.
+                Annotated tags record who adds them along with the date, and can even include a description.
+                Lightweight tags are solely used for labelling.
+                Running <code>git tag</code> shows all the tags in the repository.
+                Annotated tags can be added by running <code>git tag -a &lt;tag name&gt; -m &lt;tag description&gt;</code>.
+                Omitting the <code>-m</code> will force you to write a description in the default editor.
+                Lightweight tags can be added by <code>git tag &lt;tag name&gt</code>;.
+                To remove a tag use <code>git tag -d &lt;tag&gt;</code>.
+                To see all commits with a tag, run <code>git show &lt;tag&gt;</code>.
+            </p>
+            <p>
+                A tag can be added to an old commit by <code>git tag -a &lt;tag&gt; &lt;checksum&gt;</code>.
+            </p>
+            <p>
+                To view the versions of files with a particular tag across the entire repository, use git checkout &lt;tag&gt;.
+                Note that changes made from this point on are in a kind of limbo state since they don’t belong to any branch by default.
+                Add <code>-b &lt;new branch&gt;</code> to create a new editable branch.
+            </p>
+            <p>
+                Commits are identified by their checksum, or more precisely, the first four characters of the checksum.
+                Thus a commit called <code>9fceb02d0ae598e95dc970b74767f19372d61af8</code> might be identifiable by <code>9fce</code>
+                if it is not ambiguous. To resolve ambiguity simply provide more characters. If a command expects a commit somewhere,
+                you can give it a branch and it will use the latest commit on that branch.
+            </p>
+            <p>
+                Git subcommands can be given aliases for ease of use. For example, running <br>
+                <code>git config --global alias.unstage 'reset HEAD --'</code> makes <code>git unstage &lt;file&gt;</code>
+                run <code>git reset HEAD -- &lt;file&gt;</code>.
+            </p>
+            <p>
+                To create a new branch pointing to the current commit, run <code>git branch &lt;branchname&gt;</code>.
+                A branch can be deleted with <code>git branch -d &lt;branchname&gt;</code>.
+            </p>
+            <p>
+                <code>HEAD</code> is the variable that stores which branch you are currently working on.
+                To change <code>HEAD</code>, run <code>git checkout &lt;branch&gt;</code>.
+            </p>
+            <p>In order to merge a branch into the one specified by <code>HEAD</code>, simply use <code>git merge &lt;branch&gt;</code>.</p>
+            <p>To switch to a branch and create it at the same time run <code>git checkout -b &lt;new branch name&gt;</code></p>
+            <p>
+                Git recently added the <code>git switch</code> command. Running <code>git switch &lt;branch&gt;</code> will switch over
+                to the provided branch, and you can switch to a new branch with <code>git switch -c &lt;new branch name&gt;</code>.
+                It is also possible to switch back to the previous branch with <code>git switch -</code>
+            </p>
+            <p>
+                When two files don’t cleanly merge because they both modify the same section of a file the conflict will show up in <code>git status</code>.
+                Markers will be created to indicate where the merge failed, allowing you to manually merge the differences yourself.
+                Once you have made the corrections, add the affected files with <code>git add &lt;file(s)&gt;</code>.
+                Git stores the files that failed to merge in three stages, <code>1</code>: common ancestor, <code>2</code>:
+                unique to <code>HEAD</code>, 3: unique to branch.  You can view the stages with <code>git show :N:file</code>,
+                where <code>N</code> is a number corresponding to one of the stages.
+                A log of the commits contributing to the conflict can be shown using <code>git log --merge</code>.
+                To automatically prioritize one branch over another, use either <code>-Xours</code> or <code>-Xtheirs</code> with
+                <code>git merge</code>. A failed merge can be cancelled by <code>git merge --abort</code>.
+            </p>
+            <p>
+                You can run <code>git branch</code> to see all of the repository’s branches, and <code>git branch -v</code> to
+                see the last commit to all of the branches. Adding <code>--merged</code> shows all of the branches that have
+                been merged into the current branch (which are thus safe to delete) and adding <code>--no-merged</code> does the opposite.
+                Following these two flags, you can add a branch name to specify which branch you are asking about.
+                For example, using <code>git branch --merged issues</code> will show only the branches that have been merged
+                into the <code>issues</code> branch.
+            </p>
+            <p>
+                Renaming a branch is a bit involved. To rename locally do <code>git branch --move &lt;oldname&gt; &lt;newname&gt;</code>.
+                To add that branch to a remote repository, do <code>git push --set-upstream &lt;repository&gt; &lt;newname&gt;</code>.
+                Finally, to delete the old branch from the remote repository, do <code>git push origin --delete &lt;bad-branch-name&gt;</code>.
+            </p>
+            <p>
+                To convert a remote branch to an editable local one, use <code>git checkout &lt;branch name&gt;</code>.
+                To specify the remote repository use <code>git checkout --track &lt;repository&gt;/&lt;branch&gt;</code>.
+                To change the remote branch linked with the local branch, use <code>git branch -u &lt;repository&gt;/&lt;branch name&gt;</code>.
+            </p>
+            <p>Local repositories can be treated as remote repositories if you replace the URL with the local path.</p>
+            <p>
+                Besides merging, rebasing is another option for adding changes to a Git database.
+                This works by taking a branch as a list of diffs or patches,
+                and then applying these diffs to the desired commit point to get a single linear path of updates.
+                You would want to use this to simplify merge conflicts when submitting a pull request to a maintainer,
+                or if you have a branch of a branch (of a branch etc.) that you want to relocate.
+                Usage is <code>git rebase &lt;new parent branch&gt;</code>.
+                Other usage is <code>git rebase &lt;parent branch&gt; &lt;child branch&gt;</code>.
+            </p>
+            <p><b>DO NOT REBASE WORK THAT HAS ALREADY BEEN PUSHED REMOTELY. OTHER PEOPLE MAY HAVE BUILT OFF OF THIS AND IT WILL RUIN THEIR DAY.</b></p>
+            <p>
+                Git provides configurable “difftools” and “mergetools” that can be set to programs such as
+                Meld and DiffMerge which provide GUI layers for viewing diffs and merges.
+                This might be useful if using the TUI gets cumbersome.
+            </p>
+            <p>Run <code> git diff --check</code> to check for unnecessary whitespace in the project before committing.</p>
+            <p>
+                Git can function as an interface between other Version Control software,
+                so you can deal with many types of repositories without leaving the comforts of Git.
+                However, it might be best to just learn the version control software in question than to go through the incomplete Git interface.
+                Mercurial in particular is so close to Git that you can interact with Mercurial projects using only Git commands and probably
+                never know the difference.
+            </p>
+            <p>To see changes between a branch and where its parent, use <code>git diff &lt;parent&gt;...&lt;branch&gt;</code>.</p>
+            <p>You can rebase individual commits from a branch onto <code>HEAD</code> with <code>git cherry-pick &lt;branch&gt;</code>.</p>
+            <p>
+                Git has a feature called Rerere which remembers merge conflict decisions and will reapply them if it encounters them again.
+                These may be policies such as prioritizing changes from one branch over another.
+                Rerere can be enabled with <code>git config --global rerere.enabled true</code>.
+            </p>
+            <p>
+                Git can generate version names when you use <code>git describe master</code>.
+                This will create strings like “v1.6.2-rc1-20-g8c5b85c” which consist of the most recent tag, ‘g’,
+                and then a partial checksum for the commit. 
+            </p>
+            <p>
+                A useful command is <code>git archive master --prefix='project/' --format=zip > `git describe master`.zip</code>.
+                This will zip your repository into the ‘project’ folder and give it a name generated by <code>git describe</code>.
+            </p>
+            <p>
+                The <code>git shortlog</code> command creates a readable changelog, good for version releases.
+                It can be given parameters such as <code>--since</code> and <code>--not</code> to keep the log relevant.
+            </p>
+            <p>
+                Git keeps a “reflog” that shows where <code>HEAD</code> and various branches have been over a period of a few months.
+                You can access it by using something like <code>HEAD@{3}</code>, which refers to the third last value of <code>HEAD</code>.
+                Or you can do something like <code>git show master@{2 weeks}</code> which will show you what master was two weeks ago.
+            </p>
+            <p>
+                The parent of a commit can be accessed by the syntax <code>commit^</code>.
+                Note that two carets (<code>^^</code>) are required on windows.
+                Adding a <code>^2</code> after the commit specifies the second parent in the case of a merge.
+                Further, <code>~</code> can be used to represent the first parent
+                and you can put a number <code>N</code> after it to get the parent of a parent of a parent for <code>N</code> times.
+                Thus <code>HEAD^2~4</code> gets the fourth parent of the second parent of <code>HEAD</code>.
+            </p>
+            <p>
+                The syntax <code>A..B</code> refers to all of the commits in <code>B</code> that are not in <code>A</code>.
+                To ignore a branch you can prefix it by <code>^</code> or <code>^^</code> on windows.
+                The syntax <code>A...B</code>refers to all the commits that <code>A</code> and <code>B</code> have in common.
+            </p>
+            <p>
+                Sometimes you will be working on a commit, editing and adding files to stage, but you need to switch to another branch.
+                To save your progress, use git stash. Adding a <code>-u</code> will also stash untracked changes.
+                To see all stashes run <code>git stash list</code>. You can apply a stash by using <code>git stash apply</code>.
+                This won’t restage files, so you will probably want to use <code>git stash apply --index</code> most of the time.
+                You can use <code>git stash drop</code> to remove stashes and <code>git stash pop</code> to apply and then remove a stash. 
+            </p>
+            <p>Using <code>git clean</code> will remove all untracked and unignored files.</p>
+            <p>
+                You can use <code>git grep</code> to search for strings and special occurrences in the entire repository.
+                The most useful flag is <code>-n</code> which shows the line where matches are found.
+                <code>git log -L</code> also allows you to see the changes to particular functions or lines throughout time.
+                For example, using the command specified by <code>git log -L :git_deflate_bound:zlib.c</code> will show all the changes
+                to the function <code>git_deflate_bound</code> in the file <code>zlib.c</code>
+            </p>
+            <p>
+                Using <code>git rebase -i &lt;branch&gt;</code> will bring up an interactive menu for you to combine commits, reorder them,
+                edit them, and remove them. Note that the commits are arranged from oldest to newest.
+                A branch can be provided on the command line, so running <code>git rebase -i HEAD~3</code> will allow you to edit
+                the last three commits, for instance. <code>--filter-branch</code> is also an option to do some scripting that will rewrite changes,
+                but it is a lot less intuitive.
+            </p>
+            <p>
+                <code>git reset</code> is meant to roll back changes to your repository.
+                It must be in one of three modes specified by a flag: <code>--soft</code>, <code>--mixed</code>, or <code>--hard</code>.
+                <code>soft</code> will only move back the <code>HEAD</code> to where you specify (the default is to not move it at all),
+                <code>mixed</code> will move back <code>HEAD</code> and unstage everything,
+                and <code>hard</code> will move back <code>HEAD</code> and restore your working directory to the last commit.
+                Generally speaking, the difference between <code>git reset</code> and <code>git checkout</code> is that <code>git checkout</code>
+                makes sure that your working directory changes are saved, and it will not move the head of a branch, just <code>HEAD</code>.
+            </p>
+            <p>A file can be restored to a previous version with <code>git checkout &lt;commit&gt; -- &lt;path&gt;</code>.</p>
+            <p>
+                Running <code>git blame</code> on a file will tell you who is responsible for each of its lines,
+                and on what commit they were last edited.
+                This is good to see where changes came from and who to ask or talk to about them.
+            </p>
+            <p>
+                <code>git bisect</code> is a tool used to determine the last working state of a project by running a binary search. 
+                You begin it by running <code>git bisect start</code>, then <code>git bisect bad</code>,
+                and <code>git bisect good &lt;a working commit&gt;</code>. Git will then continually go to different versions of the
+                project for you to test, and you will say <code>git bisect bad</code> if the version is broken or
+                <code>git bisect good</code> if the version works. Eventually <code>git bisect</code> will locate the last working version.
+                This can also be automated with scripts if necessary.
+            </p>
+            <p>
+                When you want to include another Git project inside of yours, you can make it a submodule.
+                Submodules can be added by <code>git submodule add &lt;URL&gt</code>;.
+                When you clone a project with submodules, you have to use <code>git clone –recurse-submodules</code> to get all of its data.
+                Running <code>git pull</code> inside of a submodule directory will update it. 
+            </p>
+            <p>
+                If you pull a change and it modifies your submodules
+                you will have to run <code>git submodule update --init --recursive</code> to actually apply the changes
+                because the default behaviour is only to fetch.
+                If you change the URL of a submodule run <code>git submodule sync</code>.
+            </p>
+            <p>
+                When pushing commits to submodules, use <code>git push --recurse-submodules=check</code>.
+                This will ensure that all of the submodule updates are also included.
+            </p>
+            <p>
+                Parts of Git can be automated with attaching hook scripts to certain events.
+                Hook scripts are stored in .git/hooks,and their names dictate when they are run.
+                The most important hook is probably <code>commit-msg</code>, which runs right after a commit is made by a developer.
+                If it returns non-zero then the commit is aborted, so it is a good place to check test results.
+                Also important is <code>post-commit</code> which happens once a commit is successfully recorded.
+                This can be used to send notifications.
+                The server side has even more hooks to connect to things like continuous integration services.
+            </p>
+        </div>
+    </body>
+</html>
